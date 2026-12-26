@@ -1,0 +1,220 @@
+/* ==========================================================================
+   SITE-OPENING INTRO — black → sunset field + logo → artwork collage → page
+   ========================================================================== */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #000;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 640ms var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)),
+    transform 640ms var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1));
+}
+
+.intro--leaving {
+  opacity: 0;
+  transform: translateY(-2.5%);
+  pointer-events: none;
+}
+
+/* ── Kicker: letterspaced LEONIDA · 2026, top-centre ─────────────────── */
+.intro__kicker {
+  position: absolute;
+  top: clamp(1.1rem, 3.5vh, 2rem);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em; /* optically re-centre letterspaced text */
+  color: rgba(255, 241, 220, 0.92);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 700ms ease 150ms,
+    transform 700ms ease 150ms;
+}
+
+.intro--p0 .intro__kicker,
+.intro--p1 .intro__kicker,
+.intro--p2 .intro__kicker {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Sunset field ────────────────────────────────────────────────────── */
+.intro__field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    #5f3478 0%,
+    #813dbb 24%,
+    #cc46a0 46%,
+    #f76685 66%,
+    #ff885f 84%,
+    #ffa948 100%
+  );
+  clip-path: inset(49.5% 0 49.5% 0);
+  opacity: 1;
+  transition:
+    clip-path 1150ms cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 800ms ease;
+}
+
+/* A thin horizon glint rides the middle of the field, like the video. */
+.intro__field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 241, 220, 0.55) 30%,
+    rgba(255, 241, 220, 0.55) 70%,
+    transparent
+  );
+}
+
+.intro--p1 .intro__field,
+.intro--p2 .intro__field {
+  clip-path: inset(0 0 0 0);
+}
+
+.intro--p2 .intro__field {
+  opacity: 0;
+}
+
+/* ── Cover-art mosaic ──────────────────────────────────────────────────
+   The nine official images lock into the Official Cover Art's panel
+   composition: varied-size panels, thin black separations, the duo
+   rooftop as the big centre panel, the cover art itself below centre.
+   Each tile starts scattered (its --sx/--sy/--sr offsets) and flies in
+   with a stagger until the finished "cover" holds. */
+.intro__grid {
+  position: absolute;
+  inset: 9.5% 6.5%;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  grid-template-areas:
+    "poster poster roof roof roof roof roof roof roof lock lock lock"
+    "poster poster roof roof roof roof roof roof roof lock lock lock"
+    "poster poster roof roof roof roof roof roof roof vice vice vice"
+    "poster poster duo duo duo duo cover cover cover vice vice vice"
+    "map map duo duo duo duo cover cover cover ext ext ext"
+    "map map trailer trailer trailer trailer cover cover cover ext ext ext";
+  gap: clamp(4px, 0.55vw, 8px);
+}
+
+.intro__tile {
+  margin: 0;
+  border: 2px solid rgba(0, 0, 0, 0.9);
+  border-radius: 3px;
+  overflow: hidden;
+  opacity: 0;
+  transform:
+    translate(var(--sx, 0px), var(--sy, 30px))
+    rotate(var(--sr, 0deg))
+    scale(0.92);
+  transition:
+    opacity 560ms ease,
+    transform 560ms cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.intro__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro--p2 .intro__tile {
+  opacity: 1;
+  transform: translate(0, 0) scale(1) rotate(0deg);
+}
+
+@media (max-width: 700px) {
+  .intro__grid {
+    inset: 9% 4.5%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    grid-template-areas:
+      "roof roof roof roof roof roof"
+      "roof roof roof roof roof roof"
+      "poster poster cover cover lock lock"
+      "poster poster cover cover lock lock"
+      "poster poster duo duo vice vice"
+      "map map duo duo vice vice"
+      "map map trailer trailer ext ext"
+      "map map trailer trailer ext ext";
+  }
+}
+
+/* ── Logo ────────────────────────────────────────────────────────────── */
+.intro__logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: min(400px, 58vw);
+  transform: translate(-50%, -50%) scale(0.86);
+  opacity: 0;
+  transition:
+    opacity 750ms ease 250ms,
+    transform 900ms cubic-bezier(0.23, 1, 0.32, 1) 250ms,
+    width 800ms cubic-bezier(0.77, 0, 0.175, 1);
+  filter: drop-shadow(0 18px 44px rgba(20, 0, 24, 0.45));
+}
+
+.intro__logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.intro--p1 .intro__logo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.intro--p2 .intro__logo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  width: min(330px, 48vw);
+}
+
+/* ── Skip hint ───────────────────────────────────────────────────────── */
+.intro__skip {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3.5vh, 1.8rem);
+  z-index: 4;
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  color: rgba(255, 241, 220, 0.55);
+  opacity: 0;
+  transition: opacity 600ms ease 900ms;
+}
+
+.intro--p1 .intro__skip,
+.intro--p2 .intro__skip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}

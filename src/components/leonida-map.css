@@ -1,0 +1,346 @@
+/* ─── Interactive Leonida map (dark mode) ─────────────────────────────
+   A self-contained dark app inside the sunset page: slate-teal stage
+   sampled from the map artwork's own sea, glass sidebar, gold pins. */
+
+.lmap {
+  display: grid;
+  grid-template-columns: 19.5rem minmax(0, 1fr);
+  height: min(82svh, 54rem);
+  min-height: 34rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #22333d;
+  color: #eef3f1;
+  box-shadow: 0 2.5rem 5rem -1.5rem rgba(24, 8, 32, 0.55);
+  isolation: isolate;
+}
+
+/* sidebar */
+.lmap__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.1rem 1rem 1rem;
+  background: linear-gradient(180deg, rgba(13, 24, 31, 0.97), rgba(16, 30, 38, 0.94));
+  border-right: 1px solid rgba(190, 225, 215, 0.14);
+  min-height: 0;
+}
+.lmap__side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: #9fd8c8;
+  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+}
+.lmap__side-count { color: rgba(238, 243, 241, 0.5); }
+.lmap__search input {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(190, 225, 215, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #eef3f1;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.lmap__search input::placeholder { color: rgba(238, 243, 241, 0.45); }
+.lmap__search input:focus-visible {
+  outline: 2px solid #ffb35c;
+  outline-offset: 1px;
+}
+.lmap__cats { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.lmap__cat {
+  padding: 0.38rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 225, 215, 0.25);
+  background: transparent;
+  color: rgba(238, 243, 241, 0.75);
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.lmap__cat:hover { background: rgba(255, 255, 255, 0.08); color: #eef3f1; }
+.lmap__cat.is-active {
+  background: rgba(255, 179, 92, 0.18);
+  border-color: rgba(255, 179, 92, 0.6);
+  color: #ffd9a0;
+}
+.lmap__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.lmap__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 0.65rem;
+  border-radius: 0.65rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.lmap__item:hover { background: rgba(255, 255, 255, 0.07); }
+.lmap__item.is-active {
+  background: rgba(255, 179, 92, 0.13);
+  border-color: rgba(255, 179, 92, 0.45);
+}
+.lmap__item-dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #ffb35c;
+  box-shadow: 0 0 0 3px rgba(255, 179, 92, 0.22);
+}
+.lmap__item-dot--poi { background: #7fe3cf; box-shadow: 0 0 0 3px rgba(127, 227, 207, 0.2); }
+.lmap__item-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.lmap__item-name { font-weight: 650; font-size: 0.86rem; letter-spacing: 0.03em; }
+.lmap__item-tag { font-size: 0.6rem; letter-spacing: 0.12em; color: rgba(238, 243, 241, 0.52); }
+.lmap__item-go { margin-left: auto; color: rgba(255, 179, 92, 0.85); }
+.lmap__empty { padding: 0.8rem 0.4rem; color: rgba(238, 243, 241, 0.55); font-size: 0.75rem; }
+.lmap__side-note {
+  margin-top: auto;
+  font-size: 0.6rem;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: rgba(238, 243, 241, 0.42);
+}
+
+/* stage */
+.lmap__viewport {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(127, 227, 207, 0.1), transparent 55%),
+    #263b47;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.lmap__viewport:active { cursor: grabbing; }
+.lmap__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 860px;
+  height: 1290px;
+  transform-origin: center center;
+  will-change: transform;
+}
+.lmap__stage.is-flying { transition: transform 0.9s cubic-bezier(0.22, 0.9, 0.24, 1); }
+.lmap__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  filter: saturate(1.05) contrast(1.03);
+}
+
+/* pins */
+.lmap__pin {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+}
+.lmap__pin-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffb35c;
+  border: 3px solid #14222b;
+  box-shadow: 0 0 0 2px rgba(255, 179, 92, 0.75), 0 6px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.lmap__pin--poi .lmap__pin-dot { background: #7fe3cf; box-shadow: 0 0 0 2px rgba(127, 227, 207, 0.7), 0 6px 14px rgba(0, 0, 0, 0.5); }
+.lmap__pin-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff7ea;
+  background: rgba(13, 24, 31, 0.82);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.lmap__pin:hover .lmap__pin-label,
+.lmap__pin:focus-visible .lmap__pin-label,
+.lmap__pin.is-active .lmap__pin-label { opacity: 1; transform: translateY(0); }
+.lmap__pin:hover .lmap__pin-dot { transform: scale(1.3); }
+.lmap__pin:focus-visible { outline: 2px solid #ffb35c; outline-offset: 2px; border-radius: 50%; }
+.lmap__pin.is-active .lmap__pin-dot { background: #ff5d7e; transform: scale(1.3); }
+
+/* controls + info card */
+.lmap__controls {
+  position: absolute;
+  right: 0.9rem;
+  top: 0.9rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.4rem;
+}
+.lmap__controls button {
+  min-width: 2.3rem;
+  height: 2.3rem;
+  padding: 0 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(190, 225, 215, 0.25);
+  background: rgba(13, 24, 31, 0.82);
+  color: #eef3f1;
+  font-size: 1.05rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.lmap__controls button:hover { background: rgba(255, 179, 92, 0.25); }
+.lmap__reset { font-size: 0.62rem !important; letter-spacing: 0.12em; }
+.lmap__zoom {
+  position: absolute;
+  right: 1rem;
+  top: 3.6rem;
+  z-index: 5;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgba(238, 243, 241, 0.6);
+}
+.lmap__card {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 2.6rem;
+  z-index: 5;
+  width: min(22.5rem, calc(100% - 2rem));
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: rgba(11, 21, 27, 0.9);
+  border: 1px solid rgba(190, 225, 215, 0.18);
+  backdrop-filter: blur(10px);
+  animation: lmap-card-in 0.5s cubic-bezier(0.22, 0.9, 0.24, 1);
+}
+.lmap__card-photo { position: relative; aspect-ratio: 16 / 8.2; overflow: hidden; }
+.lmap__card-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.lmap__card-credit {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.5rem;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 247, 234, 0.92);
+  background: rgba(9, 15, 20, 0.72);
+  padding: 0.22rem 0.45rem;
+  border-radius: 999px;
+}
+.lmap__card-body { padding: 0.85rem 1.05rem 0.95rem; }
+.lmap__card-coords {
+  margin: 0.65rem 0 0;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: rgba(238, 243, 241, 0.45);
+}
+@keyframes lmap-card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lmap__card-top { display: flex; justify-content: space-between; gap: 0.5rem; }
+.lmap__card-tag { font-size: 0.6rem; letter-spacing: 0.13em; color: #ffb35c; }
+.lmap__card-kind { font-size: 0.6rem; letter-spacing: 0.13em; color: rgba(127, 227, 207, 0.85); }
+.lmap__card-name { font-size: 1.65rem; line-height: 1.02; margin: 0.45rem 0 0.4rem; color: #fff7ea; }
+.lmap__card-blurb { font-size: 0.82rem; line-height: 1.55; color: rgba(238, 243, 241, 0.82); margin: 0; }
+.lmap__card-facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+}
+.lmap__card-facts li {
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 225, 215, 0.25);
+  color: rgba(238, 243, 241, 0.85);
+}
+.lmap__hint {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.75rem;
+  z-index: 5;
+  margin: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgba(238, 243, 241, 0.55);
+}
+
+@media (max-width: 900px) {
+  .lmap { grid-template-columns: 1fr; height: auto; }
+  .lmap__side { order: 2; max-height: 17rem; }
+  .lmap__viewport { order: 1; height: 68svh; min-height: 26rem; }
+  .lmap__card { bottom: 2.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lmap__stage.is-flying { transition: none; }
+  .lmap__card { animation: none; }
+}
+
+/* ── V6 expansion: visited tracker + category counts ───────────────── */
+.lmap__visited-line {
+  margin: 0;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: #7fe3cf;
+  opacity: 0.85;
+}
+.lmap__item-check { color: #7fe3cf; font-weight: 700; }
+.lmap__item.is-visited .lmap__item-name { opacity: 0.62; }
+.lmap__pin.is-visited { opacity: 0.55; }
+.lmap__pin.is-visited .lmap__pin-dot {
+  background: transparent;
+  box-shadow: 0 0 0 2px rgba(127, 227, 207, 0.45), 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.lmap__pin.is-visited.is-active { opacity: 1; }
+.lmap__card-visited {
+  margin-top: 0.7rem;
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid rgba(127, 227, 207, 0.5);
+  color: #7fe3cf;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.lmap__card-visited:hover { background: rgba(127, 227, 207, 0.14); }
+.lmap__card-visited.is-on { background: #7fe3cf; color: #0d181f; }
+.lmap__card-body { display: flex; flex-direction: column; }

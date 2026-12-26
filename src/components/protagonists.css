@@ -1,0 +1,386 @@
+/* ==========================================================================
+   THE PROTAGONISTS — Jason & Lucia's own page.
+   Pattern from the peach-site videos the contributor supplied: near-black chapter,
+   HUGE cream condensed name, the dossier lead line as a big pink
+   headline, full bio in white, then imagery — a wide hero still with the
+   character-only pop-out and a loose scattered solo gallery.
+   ========================================================================== */
+
+.protags {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 9vw, 7.5rem);
+}
+
+.protags__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.protags__kicker {
+  color: var(--sunset-amber);
+}
+
+.protags__lead {
+  max-width: 42ch;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ─── Chapter ──────────────────────────────────────────────────────────── */
+
+.protag {
+  position: relative;
+  scroll-margin-top: 92px;
+}
+
+.protag__kicker {
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--g-300);
+  margin: 0 0 0.9rem;
+}
+
+.protag__name {
+  font-size: clamp(3.4rem, 9.5vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--cream);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Name-side solo portrait (V6) */
+.protag__name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: clamp(1.2rem, 3.5vw, 3rem);
+}
+.protag__portrait {
+  flex: none;
+  width: clamp(13rem, 26vw, 21.5rem);
+  margin: 0.4rem 0 0;
+  transform: rotate(2.5deg);
+}
+.protag--lucia .protag__portrait { transform: rotate(-2.5deg); }
+.protag__name-row .protag__name {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+.protag__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 884 / 1080;
+  object-fit: cover;
+  border: 1px solid rgba(255, 241, 220, 0.35);
+  box-shadow: 0 1.4rem 2.6rem -1rem rgba(0, 0, 0, 0.75);
+}
+.protag__portrait figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .protag__portrait { width: min(11rem, 44vw); }
+}
+
+.protag__headline {
+  margin: 1.1rem 0 0;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.9vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--sunset-coral);
+  text-wrap: balance;
+}
+
+.protag--lucia .protag__headline {
+  color: var(--sunset-flamingo);
+}
+
+.protag__bio {
+  margin: 1.15rem 0 0;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.4vw, 1.13rem);
+  line-height: 1.68;
+  color: var(--g-050);
+  text-wrap: pretty;
+}
+
+/* ─── Facts strip: confirmed line + fan gauges + tags ──────────────────── */
+
+.protag__facts {
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+}
+
+@media (min-width: 900px) {
+  .protag__facts {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+.protag__quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.protag__quote-label {
+  color: var(--sunset-amber);
+}
+
+.protag__quote-text {
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--cream);
+  text-wrap: balance;
+}
+
+.protag__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.protag__stats-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.protag__stats-note {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: var(--g-400);
+  text-transform: uppercase;
+}
+
+.protag__stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.protag__stat {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr 2rem;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.protag__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.18em;
+  color: var(--g-200);
+}
+
+.protag__stat-track {
+  height: 5px;
+  background: rgba(255, 241, 220, 0.1);
+  overflow: hidden;
+  display: block;
+}
+
+.protag__stat-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.15s var(--ease-out);
+}
+
+.protag__stat-value {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  color: var(--cream);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.protag__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+/* ─── Hero still stage ─────────────────────────────────────────────────── */
+
+.protag__media {
+  margin-top: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.protag__stage {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--g-900);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.4rem, 3.5vw, 2.8rem) clamp(1rem, 3vw, 2.4rem);
+  perspective: 1100px;
+}
+
+.protag__stage-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 62% at 50% 30%, rgba(255, 169, 72, 0.34), transparent 72%),
+    radial-gradient(ellipse 70% 55% at 82% 88%, rgba(98, 182, 196, 0.28), transparent 70%),
+    linear-gradient(to bottom, #813dbb 0%, #cc46a0 46%, #f76685 74%, #ff885f 100%);
+  will-change: transform;
+}
+
+.protag__slot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1020px;
+  transform-style: preserve-3d;
+}
+
+.protag__frame {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.55rem;
+  background: var(--black);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+  text-align: left;
+  cursor: pointer;
+}
+
+.protag__frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.protag__frame-cap {
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+}
+
+/* ─── Solo cutout layer — ONLY the protagonist pops out ──────────────────
+   Transparent PNG (background removed from the same solo screenshot),
+   layered pixel-aligned over the framed hero still. JS drives its
+   transform from pointer proximity; the drop shadow grows with --pop. */
+.protag__cutout {
+  position: absolute;
+  top: calc(0.55rem + 1px);
+  left: calc(0.55rem + 1px);
+  right: calc(0.55rem + 1px);
+  aspect-ratio: 16 / 9;
+  z-index: 3;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.protag__cutout img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(
+    0 calc(8px + var(--pop, 0) * 30px) calc(12px + var(--pop, 0) * 26px)
+      rgba(45, 10, 49, calc(0.22 + var(--pop, 0) * 0.42))
+  );
+}
+
+.protag__ordinal {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.9rem;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 241, 220, 0.22);
+  pointer-events: none;
+}
+
+.protag__media-cap {
+  margin-top: 0.6rem;
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
+
+/* ─── Solo gallery — loose scattered masonry ───────────────────────────── */
+
+.protag__gallery {
+  margin-top: clamp(1.6rem, 3.5vw, 2.6rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+}
+
+@media (min-width: 760px) {
+  .protag__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 2rem;
+  }
+
+  /* Scattered rhythm: alternate items drop and inset, peach-style.
+     Margins (not transforms) so the Reveal entrance animation — which
+     owns the transform on the same element — never fights the offset. */
+  .protag__gallery-item--2 {
+    margin-top: clamp(1.2rem, 3vw, 2.6rem);
+  }
+  .protag__gallery-item--3 {
+    padding-inline: clamp(0rem, 2.5vw, 2.2rem);
+  }
+  .protag__gallery-item--4 {
+    margin-top: clamp(1.2rem, 3vw, 2.6rem);
+    padding-inline-end: clamp(0rem, 2.5vw, 2.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .protag__cutout {
+    transform: none !important;
+  }
+  .protag__cutout img {
+    filter: none;
+  }
+  .protag__stat-fill {
+    transition: none;
+  }
+}

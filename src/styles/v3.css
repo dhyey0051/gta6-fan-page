@@ -1,0 +1,147 @@
+/* ─── V3 art direction ────────────────────────────────────────────────
+   Official-chapter quality pass: tanoli-style hero opening (release
+   line, trailer, platforms), the "12 years" statement band, and full
+   dossier chapters for every character. Imported after premium.css. */
+
+/* ── Hero opening ─────────────────────────────────────────────────── */
+.hero__release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.4rem;
+  margin-bottom: 1.1rem;
+}
+.hero__dateline {
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  margin: 0;
+  background: linear-gradient(90deg, #ffd9a0, #ff8a5c 55%, #ff5d7e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero__platforms { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.hero__platform {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 241, 220, 0.4);
+  background: rgba(30, 8, 34, 0.35);
+  color: #fff1dc;
+  backdrop-filter: blur(4px);
+}
+.hero__trailer { text-decoration: none; }
+
+/* ── Opening statement ────────────────────────────────────────────── */
+.statement {
+  padding: clamp(4.5rem, 11vw, 9rem) 0 clamp(3.5rem, 8vw, 6rem);
+  position: relative;
+}
+.statement__kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  opacity: 0.65;
+  margin: 0 0 1.2rem;
+}
+.statement__lines {
+  font-size: clamp(3.2rem, 10.5vw, 9.5rem);
+  line-height: 0.94;
+  margin: 0;
+  text-transform: uppercase;
+}
+.statement__second {
+  font-size: clamp(1.7rem, 4.6vw, 3.6rem);
+  line-height: 1.05;
+  margin: 1.6rem 0 0;
+  text-transform: uppercase;
+  background: linear-gradient(92deg, #a4136e, #e83e6b 48%, #ff8a3c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.statement__body { max-width: 40rem; margin-top: 1.4rem; font-size: 1.06rem; }
+
+/* ── Welcome dossier name ─────────────────────────────────────────── */
+.welcome__panel-name {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1;
+  margin: 0.9rem 0 0.6rem;
+  text-transform: uppercase;
+}
+
+/* ── Character chapters: leads ────────────────────────────────────── */
+.duo__grid {
+  grid-template-columns: 1fr;
+  gap: clamp(3.5rem, 8vw, 7rem);
+}
+.cc {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.6rem);
+  align-items: start;
+}
+.duo__cell:nth-child(even) .cc__plate-wrap { order: 2; }
+.cc__name { font-size: clamp(2.9rem, 6vw, 5.4rem); }
+.cc__quote {
+  font-size: clamp(1.55rem, 2.9vw, 2.35rem);
+  line-height: 1.18;
+  font-weight: 600;
+}
+.cc__bio { font-size: 1.04rem; line-height: 1.65; }
+@media (max-width: 900px) {
+  .cc { grid-template-columns: 1fr; }
+  .duo__cell:nth-child(even) .cc__plate-wrap { order: 0; }
+}
+
+/* ── Character chapters: supporting cast dossiers ─────────────────── */
+.cast__grid {
+  grid-template-columns: 1fr;
+  gap: clamp(3rem, 7vw, 6rem);
+}
+.cast__card-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-areas:
+    "top top"
+    "media name"
+    "media quote"
+    "media bio"
+    "media source";
+  column-gap: clamp(1.6rem, 4vw, 3.4rem);
+  align-items: start;
+}
+.cast__card-top { grid-area: top; }
+.cast__media { grid-area: media; }
+.cast__name {
+  grid-area: name;
+  font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+  line-height: 0.98;
+  margin: 0.4rem 0 0;
+  text-transform: uppercase;
+}
+.cast__quote {
+  grid-area: quote;
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  line-height: 1.22;
+  font-weight: 600;
+  margin: 0.9rem 0 0;
+}
+.cast__bio { grid-area: bio; font-size: 1.02rem; line-height: 1.65; margin-top: 0.9rem; }
+.cast__source { grid-area: source; margin-top: 0.9rem; opacity: 0.65; font-size: 0.64rem; letter-spacing: 0.08em; line-height: 1.6; }
+.cast__card:nth-child(even) .cast__card-inner {
+  grid-template-areas:
+    "top top"
+    "name media"
+    "quote media"
+    "bio media"
+    "source media";
+}
+@media (max-width: 900px) {
+  .cast__card-inner,
+  .cast__card:nth-child(even) .cast__card-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "top" "media" "name" "quote" "bio" "source";
+  }
+}

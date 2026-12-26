@@ -1,0 +1,283 @@
+/* ==========================================================================
+   SUPPORTING CAST — CLICK-ONLY DOSSIER OVERLAY (V6)
+   The cast chapters no longer sit open in the scroll flow: the strip is
+   the section, and a member's full dossier opens in this dialog when
+   their panel is clicked. Shared dossier pieces (media, cutout pop-out,
+   quote, bio, secondary plate) are styled here.
+   ========================================================================== */
+
+.cast-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(0.75rem, 3vh, 2.5rem) 1rem;
+  background: rgba(5, 4, 10, 0.78);
+  backdrop-filter: blur(10px);
+  animation: cast-overlay-in 320ms var(--ease-out);
+}
+
+@keyframes cast-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cast-overlay__panel {
+  position: relative;
+  width: min(64rem, 100%);
+  max-height: calc(100dvh - 2 * clamp(0.75rem, 3vh, 2.5rem));
+  margin-block: auto;
+  background: var(--g-900);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 3rem 6rem -2rem rgba(0, 0, 0, 0.85);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: cast-panel-in 420ms var(--ease-out);
+}
+
+/* V7 two-column dossier: artwork LEFT, details RIGHT (own scrollbar).
+   The panel is height-capped so the details column — not the page —
+   is what scrolls; the overlay root still scrolls as a fallback. */
+.cast-overlay__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(1.1rem, 2.6vw, 2rem);
+  flex: 1;
+  min-height: 0;
+}
+
+.cast-overlay__media-col {
+  min-width: 0;
+  align-self: start;
+}
+
+.cast-overlay__details {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Narrow screens: stack — artwork on top, details below, and the
+   overlay root scrolls the whole panel. */
+@media (max-width: 880px) {
+  .cast-overlay__panel {
+    max-height: none;
+  }
+  .cast-overlay__cols {
+    display: flex;
+    flex-direction: column;
+  }
+  .cast-overlay__details {
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+
+@keyframes cast-panel-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cast-overlay__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cast-overlay__close {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.cast-overlay__close:hover {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.cast-overlay__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cast-overlay__name {
+  font-size: clamp(2.4rem, 6.5vw, 4.6rem);
+  line-height: 0.92;
+  color: var(--cream);
+  margin: 0;
+}
+
+.cast-overlay__media {
+  width: 100%;
+}
+
+/* ─── Shared dossier pieces ─────────────────────────────────────────────── */
+
+.cast__role {
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--sunset-amber);
+  text-transform: uppercase;
+}
+
+.cast__initials {
+  font-size: 0.625rem;
+  color: var(--ink-mute);
+}
+
+.cast__media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  perspective: 900px;
+}
+
+/* The framed scene inside the dossier must stay perfectly still so the
+   cutout layer above it stays pixel-aligned — kill the shared plate
+   hover-zoom here. */
+.cast__media .art-plate__btn:hover .art-plate__media img {
+  transform: none;
+}
+
+/* ─── Character cutout layer — only the cast member pops out ─────────────
+   Transparent PNG (background removed from the member's own artwork),
+   aligned exactly over the plate's media box (plate padding 0.85rem,
+   media aspect 16/9). JS drives its transform from pointer proximity. */
+.cast__cutout {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  aspect-ratio: 16 / 9;
+  z-index: 4;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cast__cutout img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(
+    0 calc(6px + var(--pop, 0) * 22px) calc(10px + var(--pop, 0) * 20px)
+      rgba(45, 10, 49, calc(0.2 + var(--pop, 0) * 0.4))
+  );
+}
+
+.cast__quote {
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  line-height: 1.55;
+  color: var(--cream);
+  margin: 0;
+}
+
+.cast__bio {
+  font-size: clamp(0.95rem, 1.7vw, 1.06rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  max-width: 62ch;
+}
+
+.cast__source {
+  font-size: 0.55rem;
+  color: var(--ink-mute);
+}
+
+/* Secondary archive image (Mendy's first-look screenshot) */
+.cast__secondary {
+  margin: 0.35rem 0 0;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--line-faint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cast__secondary .art-plate {
+  width: min(82%, 320px);
+}
+
+.cast__secondary-note {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-align: center;
+  max-width: 38ch;
+}
+
+/* Monogram fallback (any future member without artwork) */
+.cast__media--monogram {
+  justify-content: center;
+}
+
+.cast__monogram-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 16 / 9;
+  max-width: 256px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(204, 70, 160, 0.18), transparent 65%),
+    rgba(6, 5, 10, 0.86);
+  border: 1px dashed var(--line-strong);
+}
+
+.cast__monogram-letters {
+  font-size: 3.4rem;
+  line-height: 0.88;
+  color: var(--cream);
+  letter-spacing: 0.04em;
+}
+
+.cast__monogram-note {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-overlay,
+  .cast-overlay__panel {
+    animation: none;
+  }
+  .cast__cutout {
+    transform: none !important;
+  }
+  .cast__cutout img {
+    filter: none;
+  }
+}

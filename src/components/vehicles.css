@@ -1,0 +1,153 @@
+/* ==========================================================================
+   SECTION 03 — VEHICLES & WILDLIFE
+   V6: Gallardo turntable stage (no controls) + display-only catalogue.
+   The wildlife showcase, evidence note and cover-mosaic blocks were
+   removed at the archive's instruction; their styles are gone with them.
+   ========================================================================== */
+
+.vehicles {
+  background: var(--black);
+  border-top: 1px solid var(--line);
+}
+
+.vehicles__stage-card {
+  border: 1px solid var(--line);
+  background: var(--g-950);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.vehicles__stage-card--solo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.vehicles__stage-viewer {
+  position: relative;
+  border: 1px solid var(--line);
+  background: #0b0714;
+  overflow: hidden;
+}
+
+/* The turntable canvas — display only, pointer events are disabled in
+   the component itself so nothing here can be dragged or clicked. */
+.gallardo-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 720px) {
+  .gallardo-canvas {
+    aspect-ratio: 4 / 3.4;
+  }
+}
+
+.gallardo-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.vehicles__stage-fallback {
+  display: grid;
+  place-items: center;
+  min-height: 17rem;
+  padding: 1.5rem;
+}
+
+.vehicles__stage-overlay {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  pointer-events: none;
+}
+
+.vehicles__stage-overlay .chip {
+  background: rgba(8, 8, 14, 0.85);
+  border-color: var(--sunset-amber);
+  color: var(--cream);
+  font-size: 0.5625rem;
+  white-space: normal;
+  line-height: 1.35;
+  max-width: 100%;
+}
+
+.vehicles__stage-sub {
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.vehicles__stage-sub--solo {
+  max-width: 72ch;
+}
+
+/* ─── Vehicle catalogue (display only) ──────────────────────────────────── */
+
+.vehicles__grid {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .vehicles__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .vehicles__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.vehicles__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.15rem;
+  background: var(--g-900);
+  border: 1px solid var(--line);
+}
+
+.vehicles__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.vehicles__card-tag {
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--sunset-amber);
+}
+
+.vehicles__card-media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.vehicles__card-title {
+  font-size: 1.4rem;
+  line-height: 0.96;
+  color: var(--cream);
+}
+
+.vehicles__card-spec {
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  color: var(--water-teal);
+}
+
+.vehicles__card-desc {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}

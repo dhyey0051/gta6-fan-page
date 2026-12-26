@@ -1,0 +1,56 @@
+/* ==========================================================================
+   AMBIENT BACKDROP — fixed stack of Background artworks crossfading
+   behind the page as chapters change. Sits above the body canvas and
+   below <main> (which App stacks at z-index 1); sections carry translucent
+   washes, so the current artwork glows through subtly everywhere except
+   the hero's own opaque 3D stage.
+   ========================================================================== */
+
+/* Page content stacks above the backdrop */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+  background: var(--paper);
+}
+
+.ambient-backdrop.is-ready {
+  opacity: 1;
+}
+
+.ambient-backdrop__layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  /* The seamless part: a long, slow crossfade — layers blend through each
+     other instead of swapping, so the change is felt, not seen. */
+  transition: opacity 2400ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+/* Deep dusk-plum scrim: keeps the artwork ambient (a mood, not a picture)
+   and preserves text contrast over every chapter. */
+.ambient-backdrop__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 169, 72, 0.1), transparent 65%),
+    linear-gradient(180deg, rgba(45, 10, 49, 0.82), rgba(45, 10, 49, 0.88));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-backdrop,
+  .ambient-backdrop__layer {
+    transition: none;
+  }
+}

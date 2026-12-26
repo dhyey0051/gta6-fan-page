@@ -1,0 +1,175 @@
+/* ==========================================================================
+   PREMIUM CINEMATIC PASS — GTA VI / LEONIDA
+   Imported last (from App.tsx) so these tokens and overrides win.
+
+   What this layer does:
+   1. Regrades the whole grey/black scale into a dusk-plum → warm-cream
+      sunset scale. Every component that referenced --g-* / --black now
+      renders in Vice City sunset tones instead of a dark notebook.
+   2. Blows the layout up: wider wrap, larger section rhythm, larger
+      display type — the page reads full-bleed and cinematic, not small.
+   3. Presents ALL artwork (his Art works folders, via public/art) LARGE:
+      plates, postcards and cast art fill their frames edge-to-edge.
+   4. Character pop-out: Jason/Lucia plates get visible overflow and a
+      deep, eased drop shadow driven by the --pop proximity variable set
+      in CharacterCard.tsx; supporting-cast art pops on hover the same way.
+   Only his existing project artwork is used — no external or generated art.
+   ========================================================================== */
+
+:root {
+  /* ── Sunset regrade of the neutral scale (plum dusk → sunlit cream) ── */
+  --black: #2d0a31;
+  --g-950: #38103f;
+  --g-900: #47164e;
+  --g-850: #531b58;
+  --g-800: #612363;
+  --g-750: #702b6e;
+  --g-700: #833678;
+  --g-600: #9c4a80;
+  --g-500: #bc6f8d;
+  --g-400: #d29d97;
+  --g-300: #e8c39f;
+  --g-200: #f4dcba;
+  --g-100: #faead0;
+  --g-050: #fff2df;
+  --g-025: #fff7ea;
+
+  --paper: #2d0a31;
+  --night-dusk: #38103f;
+  --night-plum: #47164e;
+
+  --line: rgba(255, 226, 186, 0.22);
+  --line-strong: rgba(255, 226, 186, 0.45);
+  --line-faint: rgba(255, 226, 186, 0.1);
+
+  /* ── Scale: nothing small ─────────────────────────────────────────── */
+  --wrap-max: 118rem;
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --section-pad: clamp(6rem, 14vh, 11rem);
+  --fs-mega: clamp(6rem, 21vw, 21rem);
+  --fs-xl: clamp(3.6rem, 12.5vw, 10.5rem);
+  --fs-lg: clamp(2.7rem, 8.4vw, 6.25rem);
+  --fs-md: clamp(1.8rem, 5vw, 3rem);
+  --fs-body: clamp(1.05rem, 1.15vw, 1.25rem);
+
+  --sunset-page: linear-gradient(
+    180deg,
+    #47164e 0%,
+    #813dbb 22%,
+    #cc46a0 45%,
+    #f76685 66%,
+    #ff885f 84%,
+    #ffa948 100%
+  );
+}
+
+body {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(255, 169, 72, 0.28), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 85% 110%, rgba(98, 182, 196, 0.2), transparent 70%),
+    var(--paper);
+}
+
+/* Cinematic section rhythm: alternating dusk / sunset washes so scrolling
+   feels like moving through the world, not down a document. */
+main .section {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(247, 102, 133, 0.13), transparent 70%),
+    linear-gradient(180deg, rgba(129, 61, 187, 0.1), rgba(255, 136, 95, 0.07));
+}
+
+/* ── Buttons: sunset gradient primary, no hard notebook shadow ──────── */
+.btn {
+  --btn-bg: var(--sunset-ramp);
+  --btn-fg: #fff7ea;
+  --btn-edge: rgba(255, 226, 186, 0.65);
+  --btn-shadow: rgba(204, 70, 160, 0.4);
+  border-radius: 999px;
+  box-shadow: 0 14px 34px -10px var(--btn-shadow);
+}
+.btn--ghost {
+  --btn-bg: rgba(255, 247, 234, 0.08);
+  --btn-fg: var(--cream);
+  --btn-edge: var(--line-strong);
+  --btn-shadow: rgba(0, 0, 0, 0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { box-shadow: 0 20px 42px -12px var(--btn-shadow); }
+}
+
+/* ── Artwork, presented LARGE everywhere ─────────────────────────────── */
+.art-plate { width: 100%; display: flex; }
+.art-plate__media { max-width: none !important; width: 100%; }
+.art-plate--plate,
+.art-plate--stamp {
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -22px rgba(45, 10, 49, 0.65);
+}
+.art-plate__btn:hover .art-plate__media img { transform: scale(1.045); }
+
+.postcard { flex-basis: min(88vw, 26rem); }
+.postcard__frame { padding: 0; border: 0; }
+.postcard__name { font-size: 1.7rem; }
+.welcome__panel-art .art-plate__media { max-height: none; }
+
+/* Vehicles / cover-shard inventory tiles read as a gallery wall */
+.frame > * { transition: transform 600ms var(--ease-out); }
+
+/* ── Character POP-OUT (Jason & Lucia) ─────────────────────────────────
+   The plate stack must not clip: the transparent character CUTOUT layer
+   (.cc__cutout, driven by JS from pointer proximity, --pop 0→1) rises out
+   of the frame while the framed artwork itself stays perfectly still.
+   Here we open the overflow and deepen the perspective for that layer. */
+.cc { overflow: visible; }
+.cc__plate-wrap {
+  overflow: visible !important;
+  perspective: 1400px;
+  z-index: 3;
+}
+.cc__plate {
+  overflow: visible;
+  border-radius: 8px 8px 0 0;
+}
+.cc__mounted-slot {
+  width: min(96%, 720px);
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.cc__mounted-frame {
+  border-radius: 6px;
+  border-color: rgba(255, 226, 186, 0.55);
+  /* Static frame shadow — the frame must NOT appear to lift. All pop-out
+     motion and shadow now live on the .cc__cutout character layer only. */
+  box-shadow: 0 24px 48px rgba(45, 10, 49, 0.55);
+  transition: border-color 300ms var(--ease-out);
+}
+.cc__mounted-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.cc:hover { z-index: 8; }
+
+/* Supporting cast: same character-only pop-out language — the JS-driven
+   .cast__cutout layer (or monogram medallion) is the only thing that moves;
+   the framed scene media stays still so the layers stay aligned. */
+.cast__card { overflow: visible; }
+.cast__backdrop { filter: saturate(1.3); opacity: 0.22; }
+.cast__monogram-box { max-width: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cast__card:hover { z-index: 6; }
+}
+
+/* ── Motion polish ───────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+::selection { background: var(--sunset-flamingo); color: #fff7ea; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cc__mounted-slot { transition: none; transform: none !important; }
+}
+
+/* Softer cinematic vignette in dusk plum, not black */
+.vignette {
+  background: radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(45, 10, 49, 0.32) 100%);
+}

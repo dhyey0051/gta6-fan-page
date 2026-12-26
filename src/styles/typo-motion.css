@@ -1,0 +1,126 @@
+/* ==========================================================================
+   V9 — ADVANCED TYPOGRAPHY & MOTION
+   Titles and text only. No content, structure or feature changes.
+
+   1. DIMENSIONAL TITLES — layered sunset extrusion (stacked offset shadows
+      stepping through the Vice City ramp) + a soft floor shadow, applied to
+      the biggest display headings. Steps are in em so the depth scales with
+      the type and stays inside the SplitLines line masks (0.06em padding).
+   2. POINTER SHEEN — section titles carry a drop-shadow whose offset is
+      driven by --dx/--dy custom properties (set by typoPointer.ts on
+      fine-pointer devices only).
+   3. TILT — the hero title and footer wordmark tilt in perspective via
+      --rx/--ry (also set by typoPointer.ts). Elements under GSAP inline
+      transforms are deliberately NOT tilted (GSAP would win anyway).
+   Scroll-triggered scale/skew/parallax live in cinematicScroll.ts (i).
+   ========================================================================== */
+
+/* ─── 1 · Dimensional extrusion ────────────────────────────────────────── */
+
+.masthead__title {
+  filter: drop-shadow(var(--dx, 0px) var(--dy, 5px) 0 rgba(204, 70, 160, 0.28));
+}
+
+.masthead__title .line-mask > span,
+.protag__name,
+.statement__lines .line-mask > span {
+  text-shadow:
+    0.011em 0.011em 0 var(--sunset-orchid),
+    0.022em 0.022em 0 var(--sunset-flamingo),
+    0.033em 0.033em 0 var(--sunset-coral),
+    0.044em 0.044em 0 rgba(255, 136, 95, 0.9),
+    0.1em 0.13em 0.3em rgba(8, 3, 22, 0.42);
+}
+
+/* Hero mega word — it already had a black drop stack; deepen it into the
+   same sunset extrusion language, sized for its much larger glyphs. */
+.hero__mega .line-mask > span {
+  text-shadow:
+    0.008em 0.008em 0 var(--sunset-orchid),
+    0.016em 0.016em 0 var(--sunset-flamingo),
+    0.024em 0.024em 0 var(--sunset-coral),
+    0.032em 0.032em 0 rgba(255, 136, 95, 0.9),
+    0 2px 0 rgba(0, 0, 0, 0.58),
+    0 24px 60px rgba(0, 0, 0, 0.68);
+}
+
+/* Footer wordmark — no line mask, so the extrusion can run deeper. */
+.footer__mark {
+  text-shadow:
+    0.012em 0.012em 0 var(--sunset-orchid),
+    0.024em 0.024em 0 var(--sunset-flamingo),
+    0.036em 0.036em 0 var(--sunset-coral),
+    0.048em 0.048em 0 var(--sunset-tangerine),
+    0.06em 0.06em 0 rgba(255, 169, 72, 0.85),
+    0.12em 0.16em 0.4em rgba(8, 3, 22, 0.5);
+}
+
+/* Cast overlay names ride the same system (inside CastPages chapters). */
+.cast-page__name,
+.cast__name {
+  text-shadow:
+    0.011em 0.011em 0 var(--sunset-orchid),
+    0.022em 0.022em 0 var(--sunset-flamingo),
+    0.033em 0.033em 0 var(--sunset-coral),
+    0.09em 0.12em 0.28em rgba(8, 3, 22, 0.42);
+}
+
+/* ─── 2 · Pointer tilt (hero title + footer wordmark) ──────────────────── */
+
+.typo-tilt {
+  transform:
+    perspective(1100px)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .typo-tilt {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ─── 3 · Mobile safeguards for the dimensional titles ───────────────────
+   The extrusion is em-based so it shrinks with the type; on small screens
+   the soft floor shadow is the first thing to go (perf + cleanliness) and
+   titles are guaranteed to wrap inside the viewport. */
+
+@media (max-width: 760px) {
+  .masthead__title {
+    filter: none;
+    max-width: 100%;
+  }
+
+  .masthead__title .line-mask > span,
+  .protag__name,
+  .statement__lines .line-mask > span {
+    text-shadow:
+      0.014em 0.014em 0 var(--sunset-flamingo),
+      0.028em 0.028em 0 var(--sunset-coral),
+      0.042em 0.042em 0 rgba(255, 136, 95, 0.85);
+  }
+
+  .footer__mark {
+    text-shadow:
+      0.016em 0.016em 0 var(--sunset-flamingo),
+      0.032em 0.032em 0 var(--sunset-coral),
+      0.048em 0.048em 0 rgba(255, 169, 72, 0.8);
+  }
+}
+
+/* ─── Reduced motion: depth stays (it is paint, not motion) ────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .typo-tilt {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .masthead__title {
+    filter: none;
+  }
+}

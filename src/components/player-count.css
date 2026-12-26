@@ -1,0 +1,176 @@
+/* ─── Player count (estimate model) ─────────────────────────────────── */
+
+.players__hero {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.6rem, 4vw, 3rem);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+.players__estimate {
+  border-color: rgba(255, 93, 126, 0.55);
+  color: #8a1030;
+  background: rgba(255, 93, 126, 0.12);
+  font-weight: 700;
+}
+.players__now-label {
+  margin: 1.1rem 0 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  opacity: 0.75;
+}
+.players__now {
+  font-size: clamp(3.4rem, 10vw, 7.5rem);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  background: linear-gradient(92deg, #7c1d5e, #e83e6b 45%, #ff8a3c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.players__peaks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.2rem, 4vw, 3rem);
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(70, 20, 70, 0.18);
+}
+.players__peak { display: flex; flex-direction: column; gap: 0.25rem; }
+.players__peak-value { font-size: clamp(1.5rem, 3.4vw, 2.3rem); font-weight: 750; }
+.players__peak-label { font-size: 0.62rem; letter-spacing: 0.16em; opacity: 0.7; }
+
+.players__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+.players__cities, .players__table { padding: clamp(1.2rem, 3vw, 2rem); }
+.players__city-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.players__city {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(70, 20, 70, 0.12);
+}
+.players__city:last-child { border-bottom: none; }
+.players__city-rank { opacity: 0.55; font-size: 0.7rem; }
+.players__city-main { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.players__city-name { font-weight: 700; font-size: 1.02rem; }
+.players__city-meta { font-size: 0.6rem; line-height: 1.5; letter-spacing: 0.04em; opacity: 0.62; }
+.players__city-count { margin-left: auto; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.players__note { margin-top: 1rem; font-size: 0.62rem; line-height: 1.6; letter-spacing: 0.05em; opacity: 0.65; }
+
+.players__table table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; }
+.players__table th {
+  text-align: left;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px solid rgba(70, 20, 70, 0.25);
+}
+.players__table th:last-child, .players__table td:last-child { text-align: right; }
+.players__table td {
+  padding: 0.42rem 0.2rem;
+  font-size: 0.88rem;
+  border-bottom: 1px solid rgba(70, 20, 70, 0.09);
+}
+.players__how { margin-top: clamp(1.6rem, 4vw, 3rem); max-width: 46rem; }
+.players__disclaimer { margin-top: 0.9rem; font-size: 0.64rem; line-height: 1.7; letter-spacing: 0.05em; opacity: 0.7; }
+
+@media (max-width: 900px) {
+  .players__grid { grid-template-columns: 1fr; }
+}
+
+/* ─── World map (estimate visualisation) ─────────────────────────────── */
+.players__map {
+  margin-top: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  background: #0d0a18;
+  color: #efe6ff;
+  border: 1px solid rgba(124, 77, 255, 0.35);
+}
+.players__map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.players__map .label { color: #efe6ff; }
+.players__map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+}
+.players__map-land { fill: #4b3f78; opacity: 0.85; }
+.players__map-city { outline: none; cursor: default; }
+.players__map-dot {
+  fill: #ff5d7e;
+  fill-opacity: 0.78;
+  stroke: #ffb3c2;
+  stroke-width: 0.7;
+  transition: fill-opacity 160ms ease;
+}
+.players__map-core { fill: #fff1dc; pointer-events: none; }
+.players__map-pulse {
+  fill: none;
+  stroke: #ff5d7e;
+  stroke-width: 1.4;
+  opacity: 0.75;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: playersPulse 2.6s ease-out infinite;
+}
+@keyframes playersPulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  70% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.players__map-label {
+  fill: #fff1dc;
+  font-family: "Space Mono", monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: rgba(9, 6, 20, 0.9);
+  stroke-width: 3.5px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+}
+.players__map-city:hover .players__map-label,
+.players__map-city:focus .players__map-label,
+.players__map-city:focus-visible .players__map-label { opacity: 1; }
+.players__map-city:hover .players__map-dot,
+.players__map-city:focus .players__map-dot { fill-opacity: 1; }
+.players__map .players__note { color: #cfc4ee; }
+
+/* ─── V9 · Laser-light presence points ───────────────────────────────────
+   Small, crisp pinpoints for fan communities worldwide. The glow is kept
+   deliberately LOW — a soft halo and a white-hot core, no beams, no neon
+   bloom ("laser light, but not very high"). Twinkle is a gentle opacity
+   breath, staggered per point inline; off under reduced motion. */
+.players__laser-halo { opacity: 0.14; }
+.players__laser-dot {
+  fill: #ffc2d4;
+  animation: laserTwinkle 3.4s ease-in-out infinite;
+}
+.players__laser-dot.is-cyan { fill: #bdefff; }
+.players__laser-core { fill: #ffffff; opacity: 0.95; }
+@keyframes laserTwinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .players__map-pulse { animation: none; display: none; }
+  .players__laser-dot { animation: none; opacity: 0.9; }
+}

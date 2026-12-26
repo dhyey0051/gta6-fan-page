@@ -1,0 +1,173 @@
+/* ==========================================================================
+   THE PEOPLE AROUND THEM — slanted parallelogram cast strip.
+   Panels are clipped, never skewed: the artwork inside stays undistorted,
+   only the visible window is a parallelogram (as in the archive's reference).
+   ========================================================================== */
+
+[id^="chapter-"] {
+  scroll-margin-top: 92px;
+}
+
+.strip {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(1.4rem, 3.4vw, 2.6rem);
+  background: linear-gradient(165deg, #101226 0%, #0b0a18 55%, #170826 100%);
+  border: 1px solid var(--line-faint);
+}
+
+.strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  margin-bottom: clamp(1.2rem, 2.6vw, 2rem);
+}
+
+.strip__kicker {
+  color: var(--sunset-amber);
+}
+
+.strip__heading {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+  line-height: 0.98;
+  color: var(--cream, #fff1dc);
+  text-transform: uppercase;
+}
+
+.strip__lead {
+  max-width: 34ch;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ── Panels ──────────────────────────────────────────────────────────── */
+.strip__panels {
+  display: flex;
+  gap: clamp(6px, 0.8vw, 12px);
+  height: clamp(430px, 60vh, 560px);
+}
+
+.strip__panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  clip-path: polygon(13% 0, 100% 0, 87% 100%, 0 100%);
+  text-decoration: none;
+  transition: flex-grow 620ms cubic-bezier(0.23, 1, 0.32, 1);
+  outline: none;
+}
+
+.strip__art {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.strip__art img {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.82) saturate(0.94);
+  transform: scale(1.01);
+  transition:
+    filter 480ms ease,
+    transform 620ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.strip__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 5, 14, 0.12) 0%,
+    transparent 42%,
+    transparent 58%,
+    rgba(6, 5, 14, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+.strip__name {
+  position: absolute;
+  left: 16%;
+  bottom: clamp(0.9rem, 2.4vh, 1.5rem);
+  z-index: 2;
+  max-width: 74%;
+  font-size: clamp(0.82rem, 1.35vw, 1.4rem);
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  color: #fff1dc;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  transition: transform 480ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strip__panel:hover,
+  .strip__panel:focus-visible {
+    flex-grow: 2.15;
+  }
+
+  .strip__panel:hover .strip__art img,
+  .strip__panel:focus-visible .strip__art img {
+    filter: brightness(1.1) saturate(1.05);
+    transform: scale(1.05);
+  }
+
+  .strip__panel:hover .strip__name,
+  .strip__panel:focus-visible .strip__name {
+    transform: translateY(-4px);
+  }
+}
+
+.strip__panel:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--sunset-amber);
+}
+
+/* ── Narrow screens: swipeable row, slant kept ───────────────────────── */
+@media (max-width: 820px) {
+  .strip {
+    padding: 1.1rem;
+  }
+
+  .strip__panels {
+    height: 380px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+  }
+
+  .strip__panels::-webkit-scrollbar {
+    display: none;
+  }
+
+  .strip__panel {
+    flex: 0 0 56vw;
+    scroll-snap-align: start;
+  }
+
+  .strip__name {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip__panel,
+  .strip__art img,
+  .strip__name {
+    transition: none;
+  }
+}

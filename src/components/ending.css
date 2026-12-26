@@ -1,0 +1,155 @@
+/* ─── Ending transition — scroll-scrubbed bonnet clip + credits ───────
+   The section is a 340vh runway with a sticky full-screen stage. The
+   reader's scroll position scrubs the video forward (bonnet shuts) and
+   backward (bonnet opens again); the credits overlay rises out of the
+   video frame at the end of the scrub and sinks back on the way up.
+   All motion is driven from Ending.tsx via rAF — no CSS transitions on
+   the driven properties, or they would lag behind the scroll. */
+
+.ending {
+  position: relative;
+  height: 340vh;
+  background: #000;
+}
+
+.ending__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+
+.ending__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  display: block;
+}
+
+.ending__caption {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.4rem, 5vh, 3rem);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--cream);
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+  opacity: 0.85;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.ending__caption-rule {
+  width: clamp(2rem, 6vw, 4.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--sunset-flamingo), var(--sunset-amber));
+}
+
+/* ── Credits — emerge from the video frame as the bonnet shuts ─────── */
+
+.ending__credits {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 2.2vh, 1.3rem);
+  padding: 2rem var(--gutter);
+  text-align: center;
+  background: radial-gradient(
+    ellipse 75% 60% at 50% 55%,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.18) 70%,
+    transparent
+  );
+  opacity: 0;
+  transform: translateY(34px);
+  pointer-events: none;
+}
+
+.ending__credits.is-in {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ending__credits-kicker {
+  font-size: 0.62rem;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--sunset-amber);
+}
+
+.ending__credits-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  max-width: 22ch;
+  margin: 0;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85);
+}
+
+.ending__credits-rule {
+  width: clamp(3rem, 9vw, 6.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--sunset-flamingo), var(--sunset-amber));
+}
+
+.ending__credits-mark {
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  line-height: 0.95;
+  color: var(--cream);
+  margin: 0;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.85);
+}
+
+.ending__credits-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(5, 4, 10, 0.55);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.ending__credits-top:hover {
+  background: var(--cream);
+  color: var(--black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ending {
+    height: auto;
+  }
+  .ending__sticky {
+    position: relative;
+    height: 72vh;
+  }
+  .ending__credits {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}

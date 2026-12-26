@@ -1,0 +1,170 @@
+/* ==========================================================================
+   CAST PAGES (V8 content / V9 shell) — the supporting cast in the
+   protagonists' format. Everything structural comes from
+   protagonists.css (.protag and friends); this file carries the
+   click-opened full-screen view that presents each page (V9: the pages
+   no longer sit in the scroll flow — the strip is the section, and a
+   character's page opens here when their panel is clicked), plus the
+   cast-specific deltas: the archive's collected photos are landscape/square
+   (not the leads' tall solo portraits), so the name-side portrait
+   keeps its natural aspect, and the facts row gains a KEY DETAILS
+   list under the confirmed line.
+   ========================================================================== */
+
+/* ── Click-opened full view ──────────────────────────────────────────────
+   Fixed takeover above the page (z 120 — the photo lightbox at 130
+   still opens over it), dimmed blurred backdrop around a solid black
+   stage at the site's wrap width. The whole view scrolls internally;
+   the sticky bar keeps the close button in reach the whole way down.
+   The view starts BELOW the fixed site nav (3.75rem, 4.25rem ≥960px —
+   the nav's own heights): the nav lives at root level and paints over
+   anything inside a section, so a top-anchored bar would hide the
+   close button under it. Starting below the nav also keeps the nav's
+   album player clickable while a character page is open. */
+.cast-view {
+  position: fixed;
+  inset: 3.75rem 0 0;
+  z-index: 120;
+  background: rgba(5, 4, 10, 0.82);
+  backdrop-filter: blur(10px);
+  animation: cast-view-in 320ms var(--ease-out);
+}
+
+@media (min-width: 960px) {
+  .cast-view {
+    top: 4.25rem;
+  }
+}
+
+@keyframes cast-view-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-view {
+    animation: none;
+  }
+}
+
+.cast-view__scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cast-view__bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(8, 6, 14, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.cast-view__bar-label {
+  color: var(--sunset-amber);
+}
+
+.cast-view__close {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.cast-view__close:hover {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.cast-view__stage {
+  min-height: 100%;
+  background: var(--black);
+  border-inline: 1px solid var(--line);
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+/* Name-side portrait from the archive's photos — natural aspect, a little wider
+   than the leads' portrait slot since these frames are landscape-led. */
+.cast-page__portrait {
+  width: clamp(16rem, 30vw, 24rem);
+}
+
+.cast-page__portrait img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.cast-page--flip .cast-page__portrait {
+  transform: rotate(-2.5deg);
+}
+
+@media (max-width: 640px) {
+  .cast-page__portrait {
+    width: min(15rem, 72vw);
+  }
+}
+
+/* Facts row, left column: confirmed line stacked over key details. */
+.cast-page__left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.cast-page__details-label {
+  color: var(--sunset-amber);
+}
+
+.cast-page__fact-list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cast-page__fact-list li {
+  position: relative;
+  padding-left: 1.05rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.cast-page__fact-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 0.45rem;
+  height: 2px;
+  background: var(--sunset-coral);
+}
+
+/* Alternate chapters tint their headline flamingo, like Lucia's. */
+.cast-page--flip .protag__headline {
+  color: var(--sunset-flamingo);
+}
+
+/* Portrait-format hero artwork (Mendy, Real Dimez): the slot narrows
+   and centres so the full artwork — faces included — fits the stage
+   at its native aspect instead of being cropped into 16/9. */
+.cast-page__slot--portrait {
+  max-width: 600px;
+}
