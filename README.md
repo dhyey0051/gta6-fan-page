@@ -6,6 +6,33 @@ An unofficial, cinematic fan archive inspired by the world of Grand Theft Auto V
 
 ![Desktop hero](docs/screenshots/01-hero.jpg)
 
+## Featured interaction — The character archive
+
+The character experience is the centerpiece of the design. Rather than a conventional grid of cards, seven slanted, full-bleed cast panels expand on hover or keyboard focus and open a dedicated full-screen dossier when selected.
+
+![Interactive character directory](docs/screenshots/12-cast-mendy-hover.jpg)
+
+**The protagonists:** Jason Duval and Lucia Caminos have their own editorial chapters, with portrait photography, framed artwork, biographical profiles, and explicitly fan-interpreted statistics. A pointer-responsive cutout lifts the character visually from the framed artwork while the background stays in place.
+
+| Jason Duval | Lucia Caminos |
+| --- | --- |
+| ![Jason's profile](docs/screenshots/03-characters.jpg) | ![Lucia's profile](docs/screenshots/08-lucia.jpg) |
+
+![Jason's framed hero artwork](docs/screenshots/09-jason-artwork.jpg)
+
+**The supporting cast:** Cal Hampton, Brian Heder, Raul Bautista, Boobie Ike, Dre'Quan Priest, Real Dimez and Mendy each have a selectable panel.
+
+### Mendy — character spotlight
+
+Mendy's full-screen dossier shows the same editorial format, using an in-game portrait, character biography, labelled details, and a dedicated artwork gallery.
+
+| Mendy's dossier | Mendy's artwork |
+| --- | --- |
+| ![Mendy's dedicated profile](docs/screenshots/10-mendy-dossier.jpg) | ![Mendy's framed artwork](docs/screenshots/11-mendy-artwork.jpg) |
+
+[Explore the character experience in the live demo](https://gta6-fan-page.embarko.app/#duo).
+
+
 ## Experience
 
 | Section | What it demonstrates |
